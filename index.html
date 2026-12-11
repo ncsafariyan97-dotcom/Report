@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zabansara Academy | Academic Supervision Report</title>
+<style>
+:root{--navy:#17264a;--navy2:#243763;--lav:#8b83c7;--lavlight:#f0effa;--ink:#26324a;--muted:#718096;--line:#e4e7f0;--paper:#fff;--bg:#f4f5fa;--teal:#477f83;--rose:#a85c78}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Segoe UI",Tahoma,Arial,sans-serif}
+.cover{min-height:290px;background:linear-gradient(125deg,#142344,#283967 62%,#706ba9);color:white;padding:55px max(7vw,24px);display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+.cover:after{content:"";position:absolute;width:360px;height:360px;border:1px solid #ffffff24;border-radius:50%;right:-65px;top:-105px;box-shadow:0 0 0 38px #ffffff0c,0 0 0 78px #ffffff08}
+.brand{font-size:13px;letter-spacing:4px;text-transform:uppercase;color:#d9d9f6;font-weight:700}
+.cover h1{font-size:clamp(34px,6vw,58px);line-height:1.05;margin:17px 0 8px;letter-spacing:.5px}
+.cover .sub{font-size:17px;color:#e3e5f6;letter-spacing:2px;text-transform:uppercase}
+.cover .by{margin-top:30px;font-size:16px;color:#fff}
+.cover .term{margin-top:8px;color:#d2d5ee;font-size:13px;letter-spacing:1px}
+.toolbar{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line);padding:10px max(4vw,16px);display:flex;gap:8px;flex-wrap:wrap;align-items:center;box-shadow:0 3px 14px #1c2b4b0a}
+button,.filebtn{border:0;border-radius:9px;padding:9px 14px;background:var(--navy);color:white;font-weight:600;cursor:pointer;font-size:13px}
+button.secondary,.filebtn{background:var(--lavlight);color:var(--navy)}
+button:hover,.filebtn:hover{filter:brightness(.96)}
+.toolbar .hint{margin-left:auto;color:var(--muted);font-size:12px}
+main{max-width:1120px;margin:28px auto;padding:0 22px 60px}
+.section{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:25px;margin:0 0 22px;box-shadow:0 7px 24px #17264a08;break-inside:avoid}
+.section-head{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;margin-bottom:18px}
+.kicker{color:var(--lav);font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:800}
+h2{margin:3px 0 0;color:var(--navy);font-size:23px}
+h3{margin:18px 0 8px;color:var(--navy2);font-size:16px}
+p{margin:7px 0}.note{font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.metric{padding:15px;border-radius:12px;background:linear-gradient(145deg,#f5f4fc,#f8f9fc);border:1px solid #e9e7f5}
+.metric b{display:block;color:var(--navy);font-size:26px}.metric span{font-size:12px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0 16px}
+th{text-align:left;background:#f1f0fa;color:var(--navy);font-weight:700}
+td,th{padding:10px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+.status{display:inline-block;padding:3px 8px;border-radius:20px;font-size:11px;font-weight:700;background:#edf5f2;color:#34715f}
+.status.pending{background:#fff5e8;color:#946526}.status.info{background:#efeffa;color:#625b9d}
+.panel{border-left:3px solid var(--lav);background:#fafaff;padding:13px 15px;border-radius:0 10px 10px 0;margin:12px 0}
+.panel strong{color:var(--navy)}
+ul{padding-left:20px;margin:8px 0}li{margin:5px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.editable{outline:none;border-radius:4px}.editable:focus{background:#fffbe9;box-shadow:0 0 0 2px #e8d99a}
+.section-actions{display:flex;gap:6px}.mini{font-size:11px;padding:6px 9px;background:#eeedf8;color:#4b477f}
+footer{text-align:center;color:#8b93a5;font-size:12px;padding:25px}
+[contenteditable="true"]{cursor:text}
+@media(max-width:720px){.grid{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.section{padding:18px}table{font-size:12px}td,th{padding:8px 7px}.toolbar .hint{width:100%;margin:0}}
+@media print{body{background:white}.toolbar,.section-actions,.no-print{display:none!important}main{max-width:none;margin:0;padding:0}.section{box-shadow:none;border:1px solid #ddd;page-break-inside:avoid;margin:12px 0}.cover{min-height:240px;print-color-adjust:exact;-webkit-print-color-adjust:exact}.section{padding:18px}button{display:none}}
+</style>
+</head>
+<body>
+<header class="cover">
+  <div class="brand">Zabansara Academy</div>
+  <h1>Academic Supervision</h1>
+  <div class="sub">Supervisory Report</div>
+  <div class="by">Supervisor: <strong>Ensieh Safariyan</strong></div>
+  <div class="term">FALL TERM 2&nbsp; · &nbsp;ACADEMIC DEPARTMENT</div>
+</header>
+<nav class="toolbar no-print">
+  <button onclick="window.print()">Print / Save as PDF</button>
+  <button class="secondary" onclick="exportData()">Export Backup (JSON)</button>
+  <label class="filebtn">Import Backup<input id="importFile" type="file" accept=".json" hidden onchange="importData(event)"></label>
+  <button class="secondary" onclick="addRow('ttc3')">+ Add TTC 3 Student</button>
+  <button class="secondary" onclick="addRow('ttc2')">+ Add TTC 2 Student</button>
+  <span class="hint">ویرایش مستقیم متن‌ها فعال است · تغییرات به‌صورت خودکار ذخیره می‌شوند</span>
+</nav>
+<main id="report">
+<section class="section">
+ <div class="section-head"><div><div class="kicker">01 / At a glance</div><h2>Executive Overview</h2></div></div>
+ <div class="grid">
+  <div class="metric"><b>2</b><span>TTC classes monitored</span></div>
+  <div class="metric"><b>17</b><span>Students listed in TTC portfolio</span></div>
+  <div class="metric"><b>2</b><span>Failed-student follow-up cases</span></div>
+  <div class="metric"><b>3</b><span>Teacher / class issue reports</span></div>
+ </div>
+ <div class="panel"><strong>گزارش مدیریتی:</strong> این داشبورد وضعیت پیگیری ثبت‌نام TTC، موارد دانش‌آموزان مردود و مسائل مربوط به کلاس‌ها و عملکرد اجرایی را در یک نگاه ارائه می‌کند.</div>
+ <p class="note">All entries are editable. Please update any figures if new information becomes available.</p>
+</section>
+
+<section class="section" id="ttc3">
+ <div class="section-head"><div><div class="kicker">02 / Professional development</div><h2>TTC Registration Portfolio — IELTS 3</h2><p class="note">Class time: 19:00 &nbsp; | &nbsp; Instructor: Ensieh Safariyan</p></div><div class="section-actions no-print"><button class="mini" onclick="addRow('ttc3')">+ Add student</button></div></div>
+ <table><thead><tr><th style="width:32px">#</th><th>Student</th><th>Registration / Follow-up Status</th></tr></thead><tbody id="ttc3-body">
+ <tr><td>1</td><td>Fatemeh Ghashghaei</td><td><span class="status">Registered — Winter 1405</span></td></tr>
+ <tr><td>2</td><td>Ghazal Bakhtiari</td><td><span class="status">Registered — Winter 1405</span></td></tr>
+ <tr><td>3</td><td>Niki Abdi</td><td>Contacted; currently in Grade 12 and does not plan to register at this time.</td></tr>
+ <tr><td>4</td><td>Parnia Bakhshayesh</td><td>Unable to register due to university commitments; plans to register in Summer 1406.</td></tr>
+ <tr><td>5</td><td>Neda Ghazalkhani</td><td><span class="status">Registered — Winter 1405</span></td></tr>
+ <tr><td>6</td><td>Mahdieh Hosseini</td><td><span class="status">Registered — Fall 1405</span></td></tr>
+ <tr><td>7</td><td>Zahra Tavakoli</td><td>Unable to register due to university commitments; plans to register in Summer 1406.</td></tr>
+ <tr><td>8</td><td>Hediyeh Asgari</td><td>Reports that work commitments leave insufficient time for TTC.</td></tr>
+ <tr><td>9</td><td>Maryam Kashani</td><td>Attended TTC last year; completed the remaining three sessions of TTC 2 in Fall 1405.</td></tr>
+ <tr><td>10</td><td>Maryam Golmohammadi</td><td>Joined another institute and is currently teaching there.</td></tr>
+ <tr><td>11</td><td>Somayeh Afradi</td><td><span class="status">Registered — Fall 1405</span></td></tr>
+ </tbody></table>
+</section>
+
+<section class="section" id="ttc2">
+ <div class="section-head"><div><div class="kicker">03 / Professional development</div><h2>TTC Registration Portfolio — IELTS 2</h2><p class="note">Class time: 17:15 &nbsp; | &nbsp; Instructor: Ms. Shahbazi</p></div><div class="section-actions no-print"><button class="mini" onclick="addRow('ttc2')">+ Add student</button></div></div>
+ <table><thead><tr><th style="width:32px">#</th><th>Student</th><th>Registration / Follow-up Status</th></tr></thead><tbody id="ttc2-body">
+ <tr><td>1</td><td>Reyhaneh Karimi</td><td>Has not attended TTC.</td></tr>
+ <tr><td>2</td><td>Fatemeh Koohsari</td><td>Has not attended TTC.</td></tr>
+ <tr><td>3</td><td>Parya Sadat Hosseinimanesh</td><td><span class="status">Registered — Spring 1405</span></td></tr>
+ <tr><td>4</td><td>Mahshid Didehdar</td><td>Has not attended TTC; plans to participate in Summer 1406.</td></tr>
+ <tr><td>5</td><td>Maryam Hematifar</td><td>Took the TTC entrance test in Fall 1405 but did not attend classes.</td></tr>
+ <tr><td>6</td><td>Asma Tajik</td><td><span class="status">Registered — Fall 1405</span> Previously worked as a TA; currently unable to teach due to school commitments.</td></tr>
+ </tbody></table>
+</section>
+
+<section class="section">
+ <div class="section-head"><div><div class="kicker">04 / Follow-up actions</div><h2>Registration Follow-up</h2></div></div>
+ <ol>
+  <li>The initial registration poll was announced before the meeting.</li>
+  <li>Teachers were contacted to confirm that the registration poster had been shared.</li>
+  <li>Class groups were checked to verify that the poster had been posted.</li>
+  <li>Teachers were reminded to conduct the second registration poll (re-poll). Students in each class were also contacted individually to request registration updates.</li>
+  <li>Teachers were asked in the Coordination Group to complete the registration follow-up and submit their reports in the group.</li>
+ </ol>
+ <div class="panel"><strong>یادآوری:</strong> در صورت دریافت گزارش‌های جدید از مدرس‌ها، نتیجه پیگیری هر کلاس در همین بخش قابل تکمیل است.</div>
+</section>
+
+<section class="section">
+ <div class="section-head"><div><div class="kicker">05 / Student progress</div><h2>Failed Students — Follow-up Cases</h2></div></div>
+ <h3>Case 1 — Helma Bakhtiari</h3>
+ <table><tbody>
+ <tr><th>Level</th><td>PI5</td><th>Teacher</th><td>Ms. Mahmood Beigi</td></tr>
+ <tr><th>Initial concern</th><td colspan="3">The teacher had not referred the student to the supervisor as a weak student. The supervisor identified the learning difficulty during an interview.</td></tr>
+ <tr><th>Actions taken</th><td colspan="3">Four interviews were conducted with the student. During the final follow-up, the student's mother was contacted.</td></tr>
+ <tr><th>Outcome</th><td colspan="3">The student's mother agreed that Helma would repeat the term and participate in Level Up.</td></tr>
+ </tbody></table>
+ <h3>Case 2 — Reyhaneh Salmanian</h3>
+ <table><tbody>
+ <tr><th>Level</th><td>B5</td><th>Teacher</th><td>Ms. Azizi</td></tr>
+ <tr><th>Initial concern</th><td colspan="3">The teacher had provided students with a study plan but had not completed the final follow-up conversation with students / parents.</td></tr>
+ <tr><th>Follow-up</th><td colspan="3">The student participated in the Interview Topics course and failed. Mr. Bahaderlou had spoken with the student's mother.</td></tr>
+ <tr><th>Outcome</th><td colspan="3">The student's mother agreed that she would repeat the term.</td></tr>
+ </tbody></table>
+</section>
+
+<section class="section">
+ <div class="section-head"><div><div class="kicker">06 / Classroom monitoring</div><h2>Problematic Classes & Teacher-related Issues</h2></div></div>
+ <h3>Ms. Abbasi — ADC5 | 17:15</h3>
+ <ul>
+  <li>Issues were reported in up to three rounds of class surveys.</li>
+  <li>Students displayed highly disruptive behavior and, at times, inappropriate classroom conduct.</li>
+ </ul>
+ <h3>Ms. Sheybani — Substitute Teacher Arrangement</h3>
+ <ul>
+  <li>For the second time, the teacher arranged a substitute teacher without informing the supervisor.</li>
+  <li>The teacher did not check or respond to the supervisor's follow-up message.</li>
+ </ul>
+ <h3>Ms. Mahsa Agha Mohammadi — Attendance & Punctuality</h3>
+ <ul>
+  <li><strong>Late arrivals in 5 different sessions.</strong></li>
+  <li>On each occasion, the teacher attributed the delay to university commitments.</li>
+  <li>On one occasion, at 15:30, the supervisor was informed that the teacher would be unable to attend at all that day; a substitute teacher was arranged by the supervisor.</li>
+ </ul>
+</section>
+
+<section class="section">
+ <div class="section-head"><div><div class="kicker">07 / Next steps</div><h2>Final Summary & Recommendations</h2></div></div>
+ <ul>
+  <li>Continue individual follow-up with TTC students whose registration status is pending.</li>
+  <li>Request timely registration updates from teachers and maintain a consolidated record.</li>
+  <li>Monitor the agreed academic support plan for students repeating the term.</li>
+  <li>Reinforce the requirement to notify the supervisor before arranging a substitute teacher.</li>
+  <li>Address repeated punctuality concerns through a documented follow-up process.</li>
+  <li>Continue monitoring classes with repeated negative survey feedback and disruptive classroom behavior.</li>
+ </ul>
+ <div class="panel"><strong>جمع‌بندی:</strong> تمرکز مرحله بعد بر تکمیل وضعیت ثبت‌نام‌ها، پیگیری اجرای تصمیم‌های آموزشی و مستندسازی منظم مسائل کلاسی و اجرایی خواهد بود.</div>
+ <p class="note editable" contenteditable="true">Additional notes / توضیحات تکمیلی: Click here to add any final points before the meeting.</p>
+</section>
+<footer>ZABANSARA ACADEMY · ACADEMIC DEPARTMENT · SUPERVISOR: ENSIEH SAFARIYAN</footer>
+</main>
+<script>
+const KEY='zabansara_academic_report_v1';
+function save(){localStorage.setItem(KEY,document.getElementById('report').innerHTML);localStorage.setItem(KEY+'_cover',document.querySelector('.cover').innerHTML)}
+function restore(){const s=localStorage.getItem(KEY);if(s)document.getElementById('report').innerHTML=s;const c=localStorage.getItem(KEY+'_cover');if(c)document.querySelector('.cover').innerHTML=c}
+function addRow(id){const body=document.getElementById(id+'-body');if(!body)return;const n=body.rows.length+1;const tr=body.insertRow();tr.innerHTML=`<td>${n}</td><td contenteditable="true">New student name</td><td contenteditable="true">Add registration / follow-up status</td>`;save()}
+function exportData(){const data={cover:document.querySelector('.cover').innerHTML,report:document.getElementById('report').innerHTML};const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='Zabansara_Academic_Report_Backup.json';a.click();URL.revokeObjectURL(a.href)}
+function importData(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(d.report)document.getElementById('report').innerHTML=d.report;if(d.cover)document.querySelector('.cover').innerHTML=d.cover;save();alert('Backup imported successfully.')}catch(err){alert('Invalid backup file.')}};r.readAsText(f)}
+restore();
+document.addEventListener('input',e=>{if(e.target.isContentEditable||e.target.closest('#report'))save()});
+</script>
+</body></html>
